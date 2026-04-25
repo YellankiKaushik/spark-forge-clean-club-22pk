@@ -1,0 +1,197 @@
+{
+  "agents": {
+    "weather_agent": {
+      "agent_id": "69ec55afa57e78ed3c81ed74",
+      "name": "Weather Decision Agent",
+      "type": "text",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "pest_agent": {
+      "agent_id": "69ec55b06433c243c17235ab",
+      "name": "Pest & Disease Risk Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_id": "69ec5538c73c0e5666b521ed",
+      "rag_name": "pestdiseasekb530t"
+    },
+    "protection_agent": {
+      "agent_id": "69ec55b0e78e19fa5bc64d63",
+      "name": "Crop Protection & Nutrition Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_ids": ["69ec6345e01f11b1c83837c9", "69ec6345f21aec41d26fc452"],
+      "rag_names": ["pesticidelibrarykbhvn7", "fertilizerguidekb8mrq"],
+      "linked_kbs": ["pesticide_library_kb", "fertilizer_guide_kb"]
+    },
+    "market_agent": {
+      "agent_id": "69ec55b0950816878e84f150",
+      "name": "Crop Strategy & Market Intelligence Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_id": "69ec6345fb43bc0103630b8d",
+      "rag_name": "marketpricedatakbu0ze",
+      "linked_kbs": ["market_price_data_kb"]
+    },
+    "schemes_agent": {
+      "agent_id": "69ec55b0dcdea9592ddcd915",
+      "name": "Government Schemes Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_id": "69ec5539c73c0e5666b521ef",
+      "rag_name": "govtschemeskbjfdq"
+    },
+    "insurance_agent": {
+      "agent_id": "69ec55b1a57e78ed3c81ed76",
+      "name": "Insurance Claims Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_id": "69ec6346c73c0e5666b52256",
+      "rag_name": "insurancepolicieskbllzn",
+      "linked_kbs": ["insurance_policies_kb"]
+    },
+    "loan_agent": {
+      "agent_id": "69ec55b10263199051be3438",
+      "name": "Farm Loan Advisor Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_ids": ["69ec6346e01f11b1c83837cb", "69ec6346f21aec41d26fc454"],
+      "rag_names": ["loanparameterskbfj7k", "tenancylawkb4o41"],
+      "linked_kbs": ["loan_parameters_kb", "tenancy_law_kb"]
+    },
+    "fraud_agent": {
+      "agent_id": "69ec55b1666a4eaf1a70b2ff",
+      "name": "Cyber Fraud Awareness Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_id": "69ec6347f46eb457ee3dece7",
+      "rag_name": "fraudcaseskb58me",
+      "linked_kbs": ["fraud_cases_kb"]
+    },
+    "waste_agent": {
+      "agent_id": "69ec55b20263199051be343a",
+      "name": "Waste-to-Value Agent",
+      "type": "text_with_kb",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "rag_id": "69ec5539f46eb457ee3dec86",
+      "rag_name": "wastebuyerkbib8z"
+    },
+    "manager_agent": {
+      "agent_id": "69ec55d4a57e78ed3c81ed7c",
+      "name": "Farm Advisor Coordinator",
+      "type": "voice",
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "managed_agents": [
+        "69ec55afa57e78ed3c81ed74",
+        "69ec55b06433c243c17235ab",
+        "69ec55b0e78e19fa5bc64d63",
+        "69ec55b0950816878e84f150",
+        "69ec55b0dcdea9592ddcd915",
+        "69ec55b1a57e78ed3c81ed76",
+        "69ec55b10263199051be3438",
+        "69ec55b1666a4eaf1a70b2ff",
+        "69ec55b20263199051be343a"
+      ]
+    }
+  },
+  "knowledge_bases": {
+    "pest_disease_kb": {
+      "rag_id": "69ec5538c73c0e5666b521ed",
+      "rag_name": "pestdiseasekb530t",
+      "description": "Historical pest and disease outbreak patterns, regional pest data, crop-specific disease identification guides for Indian agriculture",
+      "linked_agent": "pest_agent"
+    },
+    "govt_schemes_kb": {
+      "rag_id": "69ec5539c73c0e5666b521ef",
+      "rag_name": "govtschemeskbjfdq",
+      "description": "Comprehensive database of central and state government agricultural schemes for Indian farmers",
+      "linked_agent": "schemes_agent"
+    },
+    "waste_buyer_kb": {
+      "rag_id": "69ec5539f46eb457ee3dec86",
+      "rag_name": "wastebuyerkbib8z",
+      "description": "Directory of agricultural waste buyers, composting facilities, and biomass processors across Indian districts",
+      "linked_agent": "waste_agent"
+    },
+    "pesticide_library_kb": {
+      "rag_id": "69ec6345e01f11b1c83837c9",
+      "rag_name": "pesticidelibrarykbhvn7",
+      "description": "Generic chemical names, dosages per crop type, safety instructions, and application methods for Indian agriculture",
+      "linked_agent": "protection_agent"
+    },
+    "fertilizer_guide_kb": {
+      "rag_id": "69ec6345f21aec41d26fc452",
+      "rag_name": "fertilizerguidekb8mrq",
+      "description": "Crop-stage-wise fertilizer requirements for all major Indian crops including NPK ratios and micronutrient needs",
+      "linked_agent": "protection_agent"
+    },
+    "market_price_data_kb": {
+      "rag_id": "69ec6345fb43bc0103630b8d",
+      "rag_name": "marketpricedatakbu0ze",
+      "description": "Mandi prices for 20 major crops across Karnataka, Maharashtra, Telangana, and Andhra Pradesh with historical trends",
+      "linked_agent": "market_agent"
+    },
+    "insurance_policies_kb": {
+      "rag_id": "69ec6346c73c0e5666b52256",
+      "rag_name": "insurancepolicieskbllzn",
+      "description": "PMFBY and state insurance scheme terms, conditions, claim processes, premium calculations for agricultural insurance",
+      "linked_agent": "insurance_agent"
+    },
+    "loan_parameters_kb": {
+      "rag_id": "69ec6346e01f11b1c83837cb",
+      "rag_name": "loanparameterskbfj7k",
+      "description": "KCC rates, NABARD guidelines, NBFC agricultural loan terms, eligibility criteria, and repayment schedules",
+      "linked_agent": "loan_agent"
+    },
+    "tenancy_law_kb": {
+      "rag_id": "69ec6346f21aec41d26fc454",
+      "rag_name": "tenancylawkb4o41",
+      "description": "State-wise tenant farmer protection laws for Karnataka, Telangana, Andhra Pradesh, Maharashtra including rights and dispute resolution",
+      "linked_agent": "loan_agent"
+    },
+    "fraud_cases_kb": {
+      "rag_id": "69ec6347f46eb457ee3dece7",
+      "rag_name": "fraudcaseskb58me",
+      "description": "Real cyber fraud cases targeting farmers with prevention methods, common scam patterns, and reporting procedures",
+      "linked_agent": "fraud_agent"
+    }
+  },
+  "schedules": {
+    "daily_briefing": {
+      "schedule_id": "69ec55e7e35ffb1f44aa60eb",
+      "agent_id": "69ec55d4a57e78ed3c81ed7c",
+      "cron_expression": "30 5 * * *",
+      "timezone": "Asia/Kolkata",
+      "description": "Daily morning briefing at 5:30 AM IST",
+      "is_active": false
+    },
+    "weekly_refresh": {
+      "schedule_id": "69ec55e7e35ffb1f44aa60ec",
+      "agent_id": "69ec55d4a57e78ed3c81ed7c",
+      "cron_expression": "0 6 * * 1",
+      "timezone": "Asia/Kolkata",
+      "description": "Weekly Monday advisory refresh at 6:00 AM IST",
+      "is_active": false
+    }
+  },
+  "database": {
+    "db_name": "app_000de3b51625823974ec72d4",
+    "collections": ["farmer_profiles", "advisory_history", "fertilizer_tracker", "scheme_enrollments"],
+    "provisioned": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "Farmer Profile Input", "nodeCategory": "input"},
+    {"id": "manager_agent", "type": "Agent", "label": "Farm Advisor Coordinator", "nodeCategory": "agent"},
+    {"id": "weather_agent", "type": "Agent", "label": "Weather Decision Agent", "nodeCategory": "agent"},
+    {"id": "pest_agent", "type": "Agent", "label": "Pest & Disease Risk Agent", "nodeCategory": "agent"},
+    {"id": "protection_agent", "type": "Agent", "label": "Crop Protection & Nutrition Agent", "nodeCategory": "agent"},
+    {"id": "market_agent", "type": "Agent", "label": "Crop Strategy & Market Intel", "nodeCategory": "agent"},
+    {"id": "schemes_agent", "type": "Agent", "label": "Government Schemes Agent", "nodeCategory": "agent"},
+    {"id": "insurance_agent", "type": "Agent", "label": "Insurance Claims Agent", "nodeCategory": "agent"},
+    {"id": "loan_agent", "type": "Agent", "label": "Farm Loan Advisor Agent", "nodeCategory": "agent"},
+    {"id": "fraud_agent", "type": "Agent", "label": "Cyber Fraud Awareness Agent", "nodeCategory": "agent"},
+    {"id": "waste_agent", "type": "Agent", "label": "Waste-to-Value Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Dashboard Output", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "manager_agent"},
+    {"source": "manager_agent", "target": "weather_agent"},
+    {"source": "manager_agent", "target": "pest_agent"},
+    {"source": "manager_agent", "target": "protection_agent"},
+    {"source": "manager_agent", "target": "market_agent"},
+    {"source": "manager_agent", "target": "schemes_agent"},
+    {"source": "manager_agent", "target": "insurance_agent"},
+    {"source": "manager_agent", "target": "loan_agent"},
+    {"source": "manager_agent", "target": "fraud_agent"},
+    {"source": "manager_agent", "target": "waste_agent"},
+    {"source": "weather_agent", "target": "output_node"},
+    {"source": "pest_agent", "target": "output_node"},
+    {"source": "protection_agent", "target": "output_node"},
+    {"source": "market_agent", "target": "output_node"},
+    {"source": "schemes_agent", "target": "output_node"},
+    {"source": "insurance_agent", "target": "output_node"},
+    {"source": "loan_agent", "target": "output_node"},
+    {"source": "fraud_agent", "target": "output_node"},
+    {"source": "waste_agent", "target": "output_node"}
+  ]
+}
